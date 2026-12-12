@@ -1,0 +1,85 @@
+============================================================
+EXAMPLE 1: small DFA
+============================================================
+
+ORIGINAL DFA
+States: ['q0', 'q1', 'q2', 'q3']
+Alphabet: ['0', '1']
+Start: q0 | Final: ['q3']
+  q0 --0--> q1
+  q0 --1--> q2
+  q1 --0--> q3
+  q1 --1--> q1
+  q2 --0--> q3
+  q2 --1--> q2
+  q3 --0--> q3
+  q3 --1--> q3
+
+Final partition (groups of equivalent states):
+  Group 1: ['q0']
+  Group 2: ['q1', 'q2']
+  Group 3: ['q3']
+
+MINIMIZED DFA
+States: ['M0', 'M1', 'M2']
+Alphabet: ['0', '1']
+Start: M0 | Final: ['M2']
+  M0 --0--> M1
+  M0 --1--> M1
+  M1 --0--> M2
+  M1 --1--> M1
+  M2 --0--> M2
+  M2 --1--> M2
+
+States before: 4
+States after: 3
+Language equivalence: True
+
+Sample tests (word: original / minimized):
+  '': False / False
+  '0': False / False
+  '1': False / False
+  '00': True / True
+  '01': False / False
+  '10': True / True
+  '11': False / False
+  '1010': True / True
+
+============================================================
+EXAMPLE 2: paper's Table 1, regex (ab.*cd, ef.*gh)
+============================================================
+
+Final partition (groups of equivalent states):
+  Group 1: [0]
+  Group 2: [1]
+  Group 3: [10]
+  Group 4: [11]
+  Group 5: [12, 14, 16]
+  Group 6: [13]
+  Group 7: [15]
+  Group 8: [17]
+  Group 9: [18, 19]
+  Group 10: [2]
+  Group 11: [3, 5]
+  Group 12: [4, 9]
+  Group 13: [6]
+  Group 14: [7]
+  Group 15: [8]
+
+States before: 20
+States after: 15
+Language equivalence: True
+
+Sample tests (word: original / minimized):
+  'abcd': True / True
+  'efgh': True / True
+  'abecd': True / True
+  'efggh': True / True
+  'abcdefgh': True / True
+  'ab': False / False
+  'efg': False / False
+  'gabcd': True / True
+
+Note: the paper reports 16 states for this example, but states 18 and 19
+have identical rows and are both accepted, so they are equivalent too.
+The true minimum is 15 (checked against plain Moore refinement).
